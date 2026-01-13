@@ -203,7 +203,7 @@ impl<'de, 'a, R: Read> de::Deserializer<'de> for &'a mut Deserializer<'de, R> {
     where
         V: de::Visitor<'de>,
     {
-        visitor.visit_str(<&str>::deserialize(self)?)
+        visitor.visit_str(&String::deserialize(self)?)
     }
 
     fn deserialize_string<V>(self, visitor: V) -> Result<V::Value, Self::Error>
@@ -224,7 +224,7 @@ impl<'de, 'a, R: Read> de::Deserializer<'de> for &'a mut Deserializer<'de, R> {
             let mut s = String::new();
             if self
                 .reader
-                .take(len as u64)
+                .take(len)
                 .read_to_string(&mut s)
                 .or(Err(Error::Read))?
                 != len as usize
